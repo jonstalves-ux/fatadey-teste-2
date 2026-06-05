@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faradey — Manual do Jogador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1A14;--parchment:#F5F0E4;--parchment2:#EDE6D0;
+  --gold:#B8860B;--gold-light:#D4A820;--gold-dim:#8B6914;
+  --red:#8B2020;--blue:#1A3A5C;--green:#1A3A1A;
+  --border:#C8B87A;--shadow:rgba(0,0,0,.18);
+  --font-title:'Cinzel',serif;--font-body:'Crimson Pro',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#2C2416;font-family:var(--font-body);color:var(--ink);min-height:100vh}
+
+/* LAYOUT */
+.manual{max-width:780px;margin:0 auto;background:var(--parchment);min-height:100vh;position:relative}
+.manual::before{content:'';position:fixed;top:0;left:50%;transform:translateX(-50%);width:780px;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(180,160,80,.06) 28px,rgba(180,160,80,.06) 29px);pointer-events:none;z-index:0}
+
+/* NAV */
+.top-nav{background:#1C1A14;border-bottom:2px solid var(--gold-dim);position:sticky;top:0;z-index:100;overflow-x:auto;display:flex;scrollbar-width:none}
+.top-nav::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;padding:.6rem 1rem;font-size:11px;font-family:var(--font-title);letter-spacing:.08em;color:#9A8A5A;background:transparent;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;text-transform:uppercase}
+.nav-btn.active{color:var(--gold-light);border-bottom-color:var(--gold-light)}
+.nav-btn:hover:not(.active){color:#C8B87A}
+
+/* CHAPTER */
+.chapter{display:none;padding:2.5rem 2rem;position:relative;z-index:1}
+.chapter.active{display:block}
+
+/* COVER */
+.cover{text-align:center;padding:3rem 2rem 2rem}
+.cover-ornament{font-size:28px;color:var(--gold-dim);margin-bottom:1rem;letter-spacing:.5em}
+.cover-eyebrow{font-family:var(--font-title);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:1rem}
+.cover-title{font-family:var(--font-title);font-size:52px;font-weight:700;color:var(--ink);letter-spacing:.05em;margin-bottom:.5rem;text-shadow:2px 2px 0 rgba(184,134,11,.15)}
+.cover-subtitle{font-family:var(--font-title);font-size:14px;letter-spacing:.2em;color:var(--gold-dim);margin-bottom:2rem}
+.cover-divider{display:flex;align-items:center;gap:1rem;margin:1.5rem auto;max-width:400px}
+.cover-divider::before,.cover-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border))}
+.cover-divider span{color:var(--gold);font-size:18px}
+.cover-desc{font-size:16px;line-height:1.8;color:#4A3F2A;max-width:500px;margin:0 auto 2rem;font-style:italic}
+.cover-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:500px;margin:0 auto 2rem}
+.cover-card{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;padding:1rem;text-align:left}
+.cover-card-label{font-family:var(--font-title);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.375rem}
+.cover-card-text{font-size:13px;color:#4A3F2A;line-height:1.5}
+.cover-footer{font-family:var(--font-title);font-size:10px;letter-spacing:.15em;color:#9A8A5A;text-transform:uppercase}
+
+/* TYPOGRAPHY */
+.ch-label{font-family:var(--font-title);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.5rem}
+.ch-title{font-family:var(--font-title);font-size:28px;font-weight:700;color:var(--ink);margin-bottom:.5rem;line-height:1.2}
+.ch-sub{font-size:15px;color:#4A3F2A;margin-bottom:2rem;line-height:1.75;font-style:italic}
+.sec-title{font-family:var(--font-title);font-size:15px;font-weight:600;color:var(--ink);margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);letter-spacing:.05em;display:flex;align-items:center;gap:.75rem}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.cat-label{font-family:var(--font-title);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dim);margin:1.5rem 0 .75rem}
+
+/* RULE BLOCKS */
+.rule-block{border-left:3px solid var(--green);padding:.875rem 1.25rem;margin-bottom:1rem;background:rgba(26,58,26,.06);border-radius:0 4px 4px 0}
+.rule-label{font-family:var(--font-title);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:4px}
+.rule-text{font-size:13px;color:#2A3A2A;line-height:1.65}
+.rule-blue{border-left-color:var(--blue);background:rgba(26,58,92,.06)}
+.rule-blue .rule-label{color:var(--blue)}
+.rule-blue .rule-text{color:#1A2A3A}
+.rule-purple{border-left-color:#4A3A7A;background:rgba(74,58,122,.06)}
+.rule-purple .rule-label{color:#4A3A7A}
+.rule-purple .rule-text{color:#2A1A4A}
+.rule-gold{border-left-color:var(--gold);background:rgba(184,134,11,.06)}
+.rule-gold .rule-label{color:var(--gold-dim)}
+.rule-gold .rule-text{color:#3A2A0A}
+.danger-block{border-left:3px solid var(--red);padding:.875rem 1.25rem;background:rgba(139,32,32,.06);border-radius:0 4px 4px 0;margin-bottom:1rem}
+.danger-label{font-family:var(--font-title);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:4px}
+.danger-text{font-size:13px;color:#3A1A1A;line-height:1.65}
+
+/* CARDS */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1.25rem}
+.card{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;padding:1rem}
+.card-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.card-icon{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1px solid var(--border)}
+.card-name{font-family:var(--font-title);font-size:13px;font-weight:600;color:var(--ink)}
+.card-cat{font-size:11px;color:#7A6A4A;margin-bottom:6px;font-style:italic}
+.card-desc{font-size:12px;color:#4A3F2A;line-height:1.55;margin-bottom:8px}
+.card-note{font-size:11px;color:#7A6A4A;line-height:1.4}
+.card-note strong{color:#4A3F2A;font-weight:500}
+
+/* TAGS */
+.tag{font-size:10px;padding:2px 8px;border-radius:2px;font-weight:500;display:inline-block;font-family:var(--font-title);letter-spacing:.04em}
+.tag-low{background:#E8F0D8;color:#2A4A0A;border:1px solid #B0C890}
+.tag-mid{background:#F5EDD0;color:#5A3A08;border:1px solid #D4B870}
+.tag-high{background:#F0D8D8;color:#5A1A1A;border:1px solid #C89090}
+.tag-vhigh{background:#EDD0D8;color:#4A0A1A;border:1px solid #C07080}
+.tag-shared{font-size:10px;padding:1px 6px;border-radius:2px;font-weight:500;background:#D8E8F0;color:#0A2A4A;border:1px solid #90B0C8}
+.scar-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:1px 7px;border-radius:2px;font-weight:500;background:#E8D8F0;color:#3A1A5A;border:1px solid #B090C8;font-family:var(--font-title);letter-spacing:.04em}
+.arch-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 10px;border-radius:2px;border:1px solid var(--border);color:#5A4A2A;background:var(--parchment);font-family:var(--font-title);letter-spacing:.03em}
+.arch-pill.hl{background:#D8E8F5;color:#1A3A5C;border-color:#90B0C8}
+.role-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:2px;font-weight:500;font-family:var(--font-title);letter-spacing:.04em}
+.r-tank{background:#D8E8F5;color:#1A3A5C;border:1px solid #90B0C8}
+.r-dps{background:#F5D8D8;color:#5A1A1A;border:1px solid #C89090}
+.r-supp{background:#D8F0E8;color:#0A3A1A;border:1px solid #90C8A8}
+.r-ctrl{background:#E8D8F5;color:#3A1A5A;border:1px solid #B090C8}
+.r-util{background:#F5EDD0;color:#5A3A08;border:1px solid #D4B870}
+
+/* CLASS BLOCKS */
+.class-block{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;margin-bottom:1.25rem;overflow:hidden}
+.class-hd{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;border-bottom:1px solid var(--border);background:rgba(184,134,11,.06)}
+.class-icon{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border);background:var(--parchment)}
+.class-name{font-family:var(--font-title);font-size:15px;font-weight:600;color:var(--ink)}
+.class-tagline{font-size:11px;color:#7A6A4A;margin-top:1px;font-style:italic}
+.class-body{padding:1rem 1.25rem}
+.class-lore{font-size:13px;color:#4A3F2A;line-height:1.75;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);font-style:italic}
+.bl{font-family:var(--font-title);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);font-weight:600;margin-bottom:.5rem}
+.arch-combos{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+.divider{height:1px;background:var(--border);margin:.875rem 0}
+.sub-row{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid rgba(200,184,122,.4)}
+.sub-row:last-child{border-bottom:none}
+.sub-name{font-family:var(--font-title);font-size:12px;font-weight:600;color:var(--ink);min-width:150px;flex-shrink:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.sub-desc{font-size:12px;color:#4A3F2A;line-height:1.5}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin-bottom:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{border-bottom:2px solid var(--border);background:rgba(184,134,11,.08)}
+th{font-family:var(--font-title);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);padding:7px 10px;text-align:left}
+td{padding:8px 10px;color:var(--ink);border-bottom:1px solid rgba(200,184,122,.3);vertical-align:top;font-size:13px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(184,134,11,.04)}
+
+/* FORMULA */
+.formula-box{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;padding:1.25rem;margin-bottom:1.25rem}
+.formula-display{display:flex;align-items:center;flex-wrap:wrap;margin:.75rem 0 1rem;gap:6px}
+.formula-part{background:var(--blue);color:#D8E8F5;border-radius:2px;padding:5px 14px;font-family:var(--font-title);font-size:12px;font-weight:600;letter-spacing:.04em}
+.formula-part.fp-mode{background:#4A3A7A;color:#E8D8F5}
+.formula-part.fp-elem{background:var(--green);color:#D8F0E8}
+.formula-part.fp-cond{background:#5A3A08;color:#F5EDD0}
+.formula-op{font-size:20px;color:var(--border);font-weight:300}
+.formula-note{font-size:12px;color:#4A3F2A;line-height:1.65}
+.scale-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:.5rem}
+.scale-arrow{font-size:11px;color:var(--border)}
+
+/* RACE BLOCKS */
+.race-block{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;margin-bottom:1rem;overflow:hidden}
+.race-hd{display:flex;align-items:center;gap:12px;padding:.875rem 1.25rem;border-bottom:1px solid var(--border);background:rgba(184,134,11,.06)}
+.race-icon{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border);background:var(--parchment)}
+.race-name{font-family:var(--font-title);font-size:14px;font-weight:600;color:var(--ink)}
+.race-base{font-size:11px;color:#7A6A4A;margin-top:1px;font-style:italic}
+.race-body{padding:.875rem 1.25rem}
+.race-desc{font-size:13px;color:#4A3F2A;line-height:1.75;margin-bottom:.75rem}
+.race-tags{display:flex;flex-wrap:wrap;gap:5px}
+
+/* GUILD BLOCKS */
+.guild-block{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;margin-bottom:1rem;overflow:hidden}
+.guild-hd{display:flex;align-items:center;gap:12px;padding:.875rem 1.25rem;border-bottom:1px solid var(--border);background:rgba(184,134,11,.06)}
+.guild-icon{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border);background:var(--parchment)}
+.guild-name{font-family:var(--font-title);font-size:14px;font-weight:600;color:var(--ink)}
+.guild-type{font-size:11px;color:#7A6A4A;margin-top:1px;font-style:italic}
+.guild-body{padding:.875rem 1.25rem;font-size:13px;color:#4A3F2A;line-height:1.75}
+
+/* ORNAMENTS */
+.ornament-divider{text-align:center;color:var(--gold-dim);font-size:16px;letter-spacing:.5em;margin:1.5rem 0}
+.chapter-seal{width:60px;height:60px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 1.5rem;background:rgba(184,134,11,.06)}
+.mode-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:2px;font-family:var(--font-title);letter-spacing:.05em;font-weight:600}
+.mode-active{background:#F5D8D8;color:#5A1A1A;border:1px solid #C89090}
+.mode-passive{background:#D8E8F5;color:#1A3A5C;border:1px solid #90B0C8}
+
+/* EXAMPLE BOX */
+.example-box{background:var(--parchment2);border:1px solid var(--border);border-radius:4px;padding:1rem 1.25rem;margin-bottom:1rem}
+.ex-title{font-family:var(--font-title);font-size:12px;font-weight:600;color:var(--ink);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.ex-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(200,184,122,.3)}
+.ex-row:last-child{border-bottom:none}
+.ex-key{color:#7A6A4A}
+.ex-val{color:var(--ink);font-weight:500;text-align:right}
+.ex-total{display:flex;justify-content:space-between;font-family:var(--font-title);font-size:12px;font-weight:600;padding:6px 0;margin-top:4px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="manual">
+<nav class="top-nav">
+  <button class="nav-btn active" onclick="show('capa',this)">Faradey</button>
+  <button class="nav-btn" onclick="show('ch1',this)">I · Phewinnd</button>
+  <button class="nav-btn" onclick="show('ch2',this)">II · Conjuro</button>
+  <button class="nav-btn" onclick="show('ch3',this)">III · Encantamento</button>
+  <button class="nav-btn" onclick="show('ch4',this)">IV · Classes</button>
+  <button class="nav-btn" onclick="show('ch5',this)">IV · Arquétipos</button>
+  <button class="nav-btn" onclick="show('ch6',this)">V · Raças</button>
+  <button class="nav-btn" onclick="show('ch7',this)">VI · Guildas</button>
+</nav>
+
+<!-- CAPA -->
+<div id="capa" class="chapter active">
+  <div class="cover">
+    <div class="cover-ornament">✦ ✦ ✦</div>
+    <div class="cover-eyebrow">Manual do Jogador</div>
+    <div class="cover-title">FARADEY</div>
+    <div class="cover-subtitle">Continente de Calon</div>
+    <div class="cover-divider"><span>❧</span></div>
+    <p class="cover-desc">Um mundo onde a magia não é um dom — é uma linguagem. A mana permeia tudo: a névoa das cavernas, o calor dos vulcões, o ritmo das planícies. Aprender a ouvi-la, dominá-la ou reescrevê-la é o que separa os comuns dos lendários.</p>
+    <div class="cover-grid">
+      <div class="cover-card"><div class="cover-card-label">Sistema Mágico</div><div class="cover-card-text">Três caminhos — Phewinnd, Conjuro e Encantamento — cada um com lógica e perigos próprios.</div></div>
+      <div class="cover-card"><div class="cover-card-label">Classes</div><div class="cover-card-text">Cinco classes com oito arquétipos universais e subclasses únicas para cada caminho.</div></div>
+      <div class="cover-card"><div class="cover-card-label">Raças</div><div class="cover-card-text">Dez raças nos 12 reinos de Calon, cada uma com história e relação própria com a mana.</div></div>
+      <div class="cover-card"><div class="cover-card-label">Guildas</div><div class="cover-card-text">Sete organizações que definem o poder político e social dos 12 reinos.</div></div>
+    </div>
+    <div class="cover-footer">Phewinnd · Conjuro · Encantamento · Classes · Raças · Guildas</div>
+  </div>
+</div>
+
+<!-- CAP I: PHEWINND -->
+<div id="ch1" class="chapter">
+  <div class="chapter-seal">🌿</div>
+  <div class="ch-label">Capítulo I — Sistema Mágico</div>
+  <div class="ch-title">Phewinnd</div>
+  <p class="ch-sub">O método mais antigo e natural de usar a mana. Em vez de estudar o ambiente, o usuário se funde a ele — vive o fenômeno por completo e pode então reproduzi-lo ou controlá-lo. É a magia mais poderosa em força bruta, e também a mais perigosa.</p>
+  <div class="rule-block">
+    <div class="rule-label">Princípio Fundamental</div>
+    <div class="rule-text">O usuário não controla o ambiente — ele se torna parte dele. Quanto mais profunda a conexão, mais poderoso o efeito. A fusão é uma via de mão dupla: o ambiente também age sobre o usuário.</div>
+  </div>
+  <div class="rule-block">
+    <div class="rule-label">Fenômeno Natural</div>
+    <div class="rule-text">Todo personagem nasce com afinidade a um fenômeno — o ambiente onde cresceu. Esse fenômeno é mais fácil de acessar, custa menos mana e raramente rejeita o usuário. Os demais podem ser aprendidos, mas com custo maior e risco real.</div>
+  </div>
+  <div class="danger-block">
+    <div class="danger-label">Risco de Rejeição</div>
+    <div class="danger-text">Tentar se conectar a um ambiente muito diferente do natural, com pouca mana ou sem preparo, pode resultar em rejeição violenta. O ambiente expulsa a mana do usuário — e isso pode matar.</div>
+  </div>
+
+  <div class="sec-title">Os Seis Fenômenos</div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#E8F0D8">🌿</div><div><div class="card-name">Raiz</div><div class="card-cat">Florestas, pântanos, terra viva</div></div></div><div class="card-desc">Controla vegetação, solo e decomposição. Lento mas implacável — a natureza não para.</div><div class="card-note"><span class="tag tag-low">Controle</span> <span class="tag tag-low">Suporte</span> <span class="tag tag-low">Risco baixo</span></div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#D8E8F5">🌊</div><div><div class="card-name">Maré</div><div class="card-cat">Oceanos, rios, chuva, tempestades</div></div></div><div class="card-desc">Versátil — pode ser gentil ou devastadora. Exige sentir o fluxo, não forçá-lo.</div><div class="card-note"><span class="tag tag-low">Versatilidade</span> <span class="tag tag-mid">Risco médio</span></div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#F5D8C8">🔥</div><div><div class="card-name">Cinza</div><div class="card-cat">Vulcões, desertos, pedra, calor seco</div></div></div><div class="card-desc">O mais poderoso em dano puro. Hostil a quem não nasceu nele.</div><div class="card-note"><span class="tag tag-low">Dano bruto</span> <span class="tag tag-high">Risco alto</span></div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#E8D8F5">❄️</div><div><div class="card-name">Véu</div><div class="card-cat">Tundra, altitude, noite, vento frio</div></div></div><div class="card-desc">Controla frio, vento e pressão. O mais difícil de aprender.</div><div class="card-note"><span class="tag tag-low">Velocidade</span> <span class="tag tag-vhigh">Risco muito alto</span></div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#F5EDD0">💨</div><div><div class="card-name">Pulso</div><div class="card-cat">Planícies, savanas, campos, ventos quentes</div></div></div><div class="card-desc">Sente distância e vibração. Fraco em espaços fechados.</div><div class="card-note"><span class="tag tag-low">Percepção</span> <span class="tag tag-mid">Risco médio</span></div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#E8E8E0">🌫️</div><div><div class="card-name">Bruma</div><div class="card-cat">Cavernas, minas, névoa densa</div></div></div><div class="card-desc">Escuridão e espaços fechados. A bruma se dissipa ao ar livre.</div><div class="card-note"><span class="tag tag-low">Furtividade</span> <span class="tag tag-high">Risco alto</span></div></div>
+  </div>
+
+  <div class="sec-title">Aprender Fora do Natural</div>
+  <div class="table-wrap"><table><thead><tr><th>Aspecto</th><th>Detalhe</th></tr></thead><tbody>
+    <tr><td>Custo de mana</td><td>Maior que o fenômeno natural</td></tr>
+    <tr><td>Requisito</td><td>Exposição direta ao ambiente</td></tr>
+    <tr><td>Condição perigosa</td><td>Pouca mana + ambiente muito diferente = risco de morte</td></tr>
+    <tr><td>Limite</td><td>Sem limite de fenômenos aprendidos</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Phewinnd vs. Conjuro vs. Encantamento</div>
+  <div class="table-wrap"><table><thead><tr><th>Aspecto</th><th>Phewinnd</th><th>Conjuro</th><th>Encantamento</th></tr></thead><tbody>
+    <tr><td>Natureza</td><td>Fusão com o ambiente</td><td>Fórmula científica</td><td>Reescrita de propriedades</td></tr>
+    <tr><td>Força</td><td>Alta — força bruta</td><td>Média — controlada</td><td>Variável — depende do objeto</td></tr>
+    <tr><td>Duração</td><td>Enquanto houver fusão</td><td>Ativo: pontual / Passivo: por rodada</td><td>Permanente até ser alterado</td></tr>
+    <tr><td>Risco</td><td>Alto — rejeição pode matar</td><td>Baixo — falha gasta mana</td><td>Médio a alto — instabilidade</td></tr>
+    <tr><td>Aprendizado</td><td>Vivência e exposição</td><td>Estudo e prática</td><td>Leitura e intuição</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- CAP II: CONJURO -->
+<div id="ch2" class="chapter">
+  <div class="chapter-seal">⚗️</div>
+  <div class="ch-label">Capítulo II — Sistema Mágico</div>
+  <div class="ch-title">Conjuro</div>
+  <p class="ch-sub">A forma sintética de manipular a mana. O conjurador não sente o ambiente — ele o estudou. Reproduz fenômenos em formas controladas e repetíveis, ajustando parâmetros no momento do lançamento.</p>
+
+  <div class="rule-blue rule-block">
+    <div class="rule-label">Princípio Fundamental</div>
+    <div class="rule-text">Cada conjuro é sempre da mesma forma, mas seus parâmetros podem ser ajustados na hora. O conjurador só pode reproduzir o que conhece — tentar um elemento desconhecido desperdiça toda a mana.</div>
+  </div>
+
+  <div class="sec-title">A Fórmula Base</div>
+  <div class="formula-box">
+    <div class="formula-note" style="margin-bottom:.625rem">Todo conjuro é construído em sequência. O Modo define tudo que vem depois:</div>
+    <div class="formula-display">
+      <div class="formula-part fp-mode">Modo</div><div class="formula-op">+</div>
+      <div class="formula-part fp-elem">Elemento</div><div class="formula-op">+</div>
+      <div class="formula-part">Forma</div><div class="formula-op">+</div>
+      <div class="formula-part fp-cond">Condição</div>
+    </div>
+    <div class="formula-note">Condições são opcionais. Sem elas, o efeito é instantâneo no alcance padrão. Cada componente aumenta o custo total.</div>
+  </div>
+
+  <div class="sec-title">Modos</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hd"><div class="card-icon" style="background:#F5D8D8">⚡</div><div><div class="card-name">Modo Ativo</div></div></div>
+      <div class="card-desc">Custo único e alto, pago no momento da ação. O conjuro acontece e acabou. Formas de impacto: Bola, Espinho, Cone, Estrela, Explosão.</div>
+      <div class="card-note"><span class="mode-badge mode-active">Custo pontual</span></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-icon" style="background:#D8E8F5">🔄</div><div><div class="card-name">Modo Passivo</div></div></div>
+      <div class="card-desc">Custo de ativação menor + drenagem por rodada. Persiste até ser desativado. Formas exclusivas: Manto, Arma, Campo, Muralha.</div>
+      <div class="card-note"><span class="mode-badge mode-passive">Drenagem contínua</span></div>
+    </div>
+  </div>
+
+  <div class="sec-title">Escala de Custo de Mana</div>
+  <div class="formula-box">
+    <div class="scale-row">
+      <span class="tag tag-low">Simples 2–3</span><span class="scale-arrow">→</span>
+      <span class="tag tag-low" style="background:#D8E8F5;color:#1A3A5C;border-color:#90B0C8">Básica 4–6</span><span class="scale-arrow">→</span>
+      <span class="tag tag-mid">Complicada 6–10</span><span class="scale-arrow">→</span>
+      <span class="tag tag-high">Complexa 10–20</span><span class="scale-arrow">→</span>
+      <span class="tag tag-vhigh">Caótica 20–35</span>
+    </div>
+  </div>
+
+  <div class="sec-title">Elementos — por Fenômeno</div>
+  <div class="rule-blue rule-block">
+    <div class="rule-label">Regra de Afinidade</div>
+    <div class="rule-text">Se o fenômeno do elemento for o fenômeno natural do personagem, o custo base é reduzido em 1 nível. Fora do natural, o custo permanece e fontes mais intensas exigem exposição prévia.</div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Fenômeno</th><th>Fontes conjuráveis</th><th>Custo base</th><th>Notas</th></tr></thead><tbody>
+    <tr><td>🌿 Raiz</td><td>Espinho, vinha, raiz, pólen, decomposição</td><td><span class="tag tag-low" style="background:#D8E8F5;color:#1A3A5C;border-color:#90B0C8">Básica</span></td><td>Forte em controle e prisão</td></tr>
+    <tr><td>🌊 Maré</td><td>Gota, corrente, vapor, pressão, onda</td><td><span class="tag tag-low">Simples–Básica</span></td><td>O mais versátil</td></tr>
+    <tr><td>🔥 Cinza</td><td>Brasa → chama → rocha fundida → núcleo</td><td><span class="tag tag-mid">Básica–Complicada</span></td><td>Escala com a fonte</td></tr>
+    <tr><td>❄️ Véu</td><td>Geada, vento cortante, vácuo, frio extremo</td><td><span class="tag tag-high">Complicada</span></td><td>Custo base elevado</td></tr>
+    <tr><td>💨 Pulso</td><td>Vibração, rajada, onda de choque</td><td><span class="tag tag-low" style="background:#D8E8F5;color:#1A3A5C;border-color:#90B0C8">Básica</span></td><td>Forte em knockback</td></tr>
+    <tr><td>🌫️ Bruma</td><td>Névoa, sombra, escuridão, umidade</td><td><span class="tag tag-low" style="background:#D8E8F5;color:#1A3A5C;border-color:#90B0C8">Básica</span></td><td>Forte em ilusão</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Formas</div>
+  <div class="table-wrap"><table><thead><tr><th>Forma</th><th>Modo</th><th>Custo</th><th>Descrição</th></tr></thead><tbody>
+    <tr><td>Onda</td><td><span class="mode-badge mode-active">Ativo</span> <span class="mode-badge mode-passive">Passivo</span></td><td>+2</td><td>Linha reta ou expansão; o mais fácil</td></tr>
+    <tr><td>Bola / Orbe</td><td><span class="mode-badge mode-active">Ativo</span></td><td>+3–4</td><td>Projétil básico com boa precisão</td></tr>
+    <tr><td>Cone</td><td><span class="mode-badge mode-active">Ativo</span></td><td>+4–5</td><td>Área frontal em leque</td></tr>
+    <tr><td>Espinho</td><td><span class="mode-badge mode-active">Ativo</span> <span class="mode-badge mode-passive">Passivo</span></td><td>+5–6</td><td>Perfurante; como passivo cresce ao redor</td></tr>
+    <tr><td>Estrela</td><td><span class="mode-badge mode-active">Ativo</span></td><td>+7–9</td><td>Múltiplos projéteis ou explosão radial</td></tr>
+    <tr><td>Manto</td><td><span class="mode-badge mode-passive">Passivo</span></td><td>+5</td><td>Envolve o usuário; manto de fogo, gelo etc.</td></tr>
+    <tr><td>Arma</td><td><span class="mode-badge mode-passive">Passivo</span></td><td>+6</td><td>Arma conjurada; espada de gelo, lança de brasa</td></tr>
+    <tr><td>Campo</td><td><span class="mode-badge mode-passive">Passivo</span></td><td>+8</td><td>Área de efeito contínuo ao redor</td></tr>
+    <tr><td>Muralha</td><td><span class="mode-badge mode-passive">Passivo</span></td><td>+8–12</td><td>Barreira persistente</td></tr>
+    <tr><td>Explosão</td><td><span class="mode-badge mode-active">Ativo</span></td><td>+10–14</td><td>Dano em área ampla</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Condições</div>
+  <div class="table-wrap"><table><thead><tr><th>Condição</th><th>Efeito</th><th>Custo adicional</th></tr></thead><tbody>
+    <tr><td>Distância</td><td>Define onde o efeito nasce</td><td>+1 mana/metro</td></tr>
+    <tr><td>Duração</td><td>Efeito persiste (Ativo) ou aumenta drenagem (Passivo)</td><td>+2 mana/rodada</td></tr>
+    <tr><td>Quantidade</td><td>Multiplica o efeito</td><td>+3 mana/unidade</td></tr>
+    <tr><td>Intensidade</td><td>Aumenta força ou tamanho</td><td>+30% do custo base</td></tr>
+    <tr><td>Alvo específico</td><td>Mira em ponto ou criatura exata</td><td>+3 mana</td></tr>
+    <tr><td>Discreto</td><td>Sem brilho, som ou marca visual</td><td>+4 mana</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Exemplos</div>
+  <div class="grid2">
+    <div class="example-box">
+      <div class="ex-title">Espinho de Brasa <span class="mode-badge mode-active">Ativo</span></div>
+      <div class="ex-row"><span class="ex-key">Modo</span><span class="ex-val">Ativo</span></div>
+      <div class="ex-row"><span class="ex-key">Elemento</span><span class="ex-val">Cinza · Brasa (+4)</span></div>
+      <div class="ex-row"><span class="ex-key">Forma</span><span class="ex-val">Espinho (+5)</span></div>
+      <div class="ex-row"><span class="ex-key">Condição</span><span class="ex-val">Distância 3m (+3)</span></div>
+      <div class="ex-total"><span>Total</span><span class="tag tag-mid">12 mana</span></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-title">Arma de Gelo <span class="mode-badge mode-passive">Passivo</span></div>
+      <div class="ex-row"><span class="ex-key">Modo</span><span class="ex-val">Passivo</span></div>
+      <div class="ex-row"><span class="ex-key">Elemento</span><span class="ex-val">Véu · Geada (+6)</span></div>
+      <div class="ex-row"><span class="ex-key">Forma</span><span class="ex-val">Arma (+6)</span></div>
+      <div class="ex-row"><span class="ex-key">Ativação</span><span class="ex-val">6 mana</span></div>
+      <div class="ex-total"><span>Drenagem</span><span class="tag tag-high">3 mana/rodada</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CAP III: ENCANTAMENTO -->
+<div id="ch3" class="chapter">
+  <div class="chapter-seal">✨</div>
+  <div class="ch-label">Capítulo III — Sistema Mágico</div>
+  <div class="ch-title">Encantamento</div>
+  <p class="ch-sub">Entre o fluxo selvagem do Phewinnd e a precisão rigorosa do Conjuro, surge o Encantamento. O encantador não força a realidade nem se rende completamente a ela — ele conversa com a essência das coisas e guia essa essência para um novo estado. Os efeitos são permanentes até serem alterados.</p>
+
+  <div class="rule-gold rule-block">
+    <div class="rule-label">Princípio Fundamental</div>
+    <div class="rule-text">O Encantamento não cria do nada — ele reescreve o que algo já é. Um encantador não pode impor ao bronze o que ele nunca poderia ser. Mas pode guiá-lo a ser mais do que é agora.</div>
+  </div>
+  <div class="rule-gold rule-block">
+    <div class="rule-label">Permanência</div>
+    <div class="rule-text">Diferente do Conjuro, os efeitos do Encantamento são permanentes até que outro encantamento os altere ou remova. Isso torna o Encantamento extremamente valioso — e perigoso nas mãos erradas.</div>
+  </div>
+
+  <div class="sec-title">As Três Etapas</div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#F5EDD0">👁️</div><div><div class="card-name">1. Leitura</div></div></div><div class="card-desc">O encantador observa, toca ou sintoniza-se com o objeto para entender suas propriedades naturais e potenciais latentes. Não pode impor o que não entende.</div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#E8D8F5">✋</div><div><div class="card-name">2. Imposição</div></div></div><div class="card-desc">O encantador age — amplifica, reduz, torce ou evolui uma propriedade do objeto. A distância da natureza original define o risco.</div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#D8F0E8">⚓</div><div><div class="card-name">3. Ancoragem</div></div></div><div class="card-desc">Fixa a mudança na realidade com mana e vontade. Quanto mais distante da natureza original, maior o custo e o risco de instabilidade ou colapso.</div></div>
+  </div>
+
+  <div class="sec-title">Evolução de Estados</div>
+  <div class="rule-gold rule-block">
+    <div class="rule-label">Subcategoria especial da Imposição</div>
+    <div class="rule-text">Tudo no mundo possui potenciais latentes de transformação. O encantador não cria do nada: ele acelera ou redireciona um caminho que a matéria já poderia seguir na natureza.</div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Transformação</th><th>Caminho natural</th><th>Risco</th></tr></thead><tbody>
+    <tr><td>Areia → Vidro</td><td>Fusão térmica</td><td><span class="tag tag-mid">Relacionada</span></td></tr>
+    <tr><td>Madeira → Carvão</td><td>Carbonização</td><td><span class="tag tag-mid">Relacionada</span></td></tr>
+    <tr><td>Carvão → Diamante</td><td>Pressão e tempo extremos</td><td><span class="tag tag-high">Estranha</span></td></tr>
+    <tr><td>Bronze → Ouro</td><td>Transmutação alquímica</td><td><span class="tag tag-vhigh">Conflitante</span></td></tr>
+    <tr><td>Água → Gelo/Vapor</td><td>Mudança de temperatura</td><td><span class="tag tag-low">Natural</span></td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Categorias de Materiais</div>
+  <div class="table-wrap"><table><thead><tr><th>Categoria</th><th>Propriedades naturais</th><th>Exemplos de imposição</th></tr></thead><tbody>
+    <tr><td><strong>Minerais</strong></td><td>Dureza, densidade, condutividade, ponto de fusão</td><td>Afiação, leveza, calor, magnetismo</td></tr>
+    <tr><td><strong>Orgânicos</strong></td><td>Flexibilidade, vitalidade, regeneração, toxicidade</td><td>Rigidez, crescimento, veneno, resistência</td></tr>
+    <tr><td><strong>Líquidos</strong></td><td>Fluidez, viscosidade, volatilidade, dissolução</td><td>Congelamento, ebulição, corrosividade</td></tr>
+    <tr><td><strong>Equipamentos</strong></td><td>Equilíbrio, afinidade, durabilidade, memória de uso</td><td>Afiação, leveza, reforço, velocidade</td></tr>
+    <tr><td><strong>Compostos</strong></td><td>Reatividade entre materiais, sinergia, instabilidade</td><td>Estabilização, potencialização — risco maior</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Risco de Ancoragem</div>
+  <div class="table-wrap"><table><thead><tr><th>Nível</th><th>Descrição</th><th>Custo adicional</th><th>Risco</th></tr></thead><tbody>
+    <tr><td><span class="tag tag-low">Natural</span></td><td>Alinhado com a essência atual do material</td><td>+0</td><td>Baixíssimo</td></tr>
+    <tr><td><span class="tag tag-mid">Relacionada</span></td><td>Próxima ou logicamente possível</td><td>+1 a +3</td><td>Médio</td></tr>
+    <tr><td><span class="tag tag-high">Estranha</span></td><td>Distante ou oposta à natureza atual</td><td>+4 a +8</td><td>Alto</td></tr>
+    <tr><td><span class="tag tag-vhigh">Conflitante</span></td><td>Contraria múltiplas propriedades</td><td>+9 ou mais</td><td>Colapso violento</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Exemplos de Encantamentos</div>
+  <div class="grid2">
+    <div class="example-box">
+      <div class="ex-title">Lâmina de Obsidiana</div>
+      <div class="ex-row"><span class="ex-key">Material</span><span class="ex-val">Pedra de obsidiana</span></div>
+      <div class="ex-row"><span class="ex-key">Imposição</span><span class="ex-val">Ampliar alinhamento cristalino</span></div>
+      <div class="ex-row"><span class="ex-key">Ancoragem</span><span class="ex-val"><span class="tag tag-low">Natural</span></span></div>
+      <div class="ex-total"><span>Custo</span><span class="tag tag-low" style="background:#D8E8F5;color:#1A3A5C;border-color:#90B0C8">5 mana</span></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-title">Leveza da Forja</div>
+      <div class="ex-row"><span class="ex-key">Material</span><span class="ex-val">Armadura de placas</span></div>
+      <div class="ex-row"><span class="ex-key">Imposição</span><span class="ex-val">Reduzir peso mantendo estrutura</span></div>
+      <div class="ex-row"><span class="ex-key">Ancoragem</span><span class="ex-val"><span class="tag tag-mid">Relacionada</span></span></div>
+      <div class="ex-total"><span>Custo</span><span class="tag tag-mid">9 mana</span></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-title">Areia ao Vidro</div>
+      <div class="ex-row"><span class="ex-key">Material</span><span class="ex-val">Areia fina ou quartzo</span></div>
+      <div class="ex-row"><span class="ex-key">Imposição</span><span class="ex-val">Evolução de estado vítrea</span></div>
+      <div class="ex-row"><span class="ex-key">Ancoragem</span><span class="ex-val"><span class="tag tag-mid">Relacionada</span></span></div>
+      <div class="ex-total"><span>Custo</span><span class="tag tag-high">14 mana</span></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-title">Bronze ao Ouro</div>
+      <div class="ex-row"><span class="ex-key">Material</span><span class="ex-val">Bronze</span></div>
+      <div class="ex-row"><span class="ex-key">Imposição</span><span class="ex-val">Transmutação alquímica</span></div>
+      <div class="ex-row"><span class="ex-key">Ancoragem</span><span class="ex-val"><span class="tag tag-vhigh">Conflitante</span></span></div>
+      <div class="ex-total"><span>Custo</span><span class="tag tag-vhigh">25+ mana</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CAP IV: CLASSES -->
+<div id="ch4" class="chapter">
+  <div class="chapter-seal">⚔️</div>
+  <div class="ch-label">Capítulo IV — Personagem</div>
+  <div class="ch-title">Classes</div>
+  <p class="ch-sub">A classe define quem o personagem é no mundo de Faradey — sua origem, sua reputação e o caminho que escolheu. Cada uma carrega história, limitações sociais e subclasses próprias.</p>
+  <div class="rule-purple rule-block">
+    <div class="rule-label">Scar</div>
+    <div class="rule-text">Certas subclasses carregam o Scar — a capacidade de aprender dois caminhos da magia simultaneamente. É raro e custoso. Por enquanto apenas o Mago Elo (Phewinnd+Conjuro) e o Cavaleiro Pesquisador (Phewinnd+Encantamento) possuem Scar.</div>
+  </div>
+
+  <div class="class-block">
+    <div class="class-hd"><div class="class-icon">🎒</div><div><div class="class-name">Aventureiro</div><div class="class-tagline">Aqueles que não conseguem ficar parados</div></div></div>
+    <div class="class-body">
+      <div class="class-lore">Os aventureiros não nascem — se tornam. São aqueles que um dia deixaram para trás uma vida comum e escolheram o caminho incerto das estradas. O que os une não é origem nem treinamento, mas a incapacidade de ficar parados. As guildas de aventureiros espalhadas pelos 12 reinos aceitam qualquer um que prove seu valor.</div>
+      <div class="bl">Arquétipos recomendados</div>
+      <div class="arch-combos"><span class="arch-pill hl">Caçador</span><span class="arch-pill hl">Atirador</span><span class="arch-pill hl">Maestro</span><span class="arch-pill">Duelista</span></div>
+      <div class="divider"></div>
+      <div class="bl">Subclasses</div>
+      <div class="sub-row"><div class="sub-name">Bardo</div><div class="sub-desc">Manipula pessoas e situações através da arte e da palavra.</div></div>
+      <div class="sub-row"><div class="sub-name">Batedor</div><div class="sub-desc">Exploração, rastreamento e sobrevivência em campo aberto.</div></div>
+      <div class="sub-row"><div class="sub-name">Comandante</div><div class="sub-desc">Lidera grupos, coordena táticas e inspira aliados.</div></div>
+      <div class="sub-row"><div class="sub-name">Vínculo</div><div class="sub-desc">Forma conexões profundas com criaturas, usando-as em combate.</div></div>
+      <div class="sub-row"><div class="sub-name">Corretor</div><div class="sub-desc">Especialista em informação, contatos e recursos.</div></div>
+    </div>
+  </div>
+
+  <div class="class-block">
+    <div class="class-hd"><div class="class-icon">🛡️</div><div><div class="class-name">Cavaleiro</div><div class="class-tagline">Os guardiões dos 12 reinos</div></div></div>
+    <div class="class-body">
+      <div class="class-lore">Os mais antigos — são aqueles que prometeram defender o reino. No principal reino do continente de Calon existe a Academia Real, que forma os cavaleiros que servem nos 12 reinos. Ao final do treinamento, escolhem um exército ou se juntam a uma guilda de aventureiros. São uma classe nobre — por isso não se juntam a outras guildas.</div>
+      <div class="bl">Arquétipos recomendados</div>
+      <div class="arch-combos"><span class="arch-pill hl">Guardião</span><span class="arch-pill hl">Duelista</span><span class="arch-pill hl">Âncora</span><span class="arch-pill">Atirador</span></div>
+      <div class="divider"></div>
+      <div class="bl">Subclasses</div>
+      <div class="sub-row"><div class="sub-name">Pesquisador <span class="scar-badge">✦ Scar</span></div><div class="sub-desc">Estuda o inimigo antes de agir. Phewinnd + Encantamento.</div></div>
+      <div class="sub-row"><div class="sub-name">Alquimista</div><div class="sub-desc">Usa substâncias e preparo químico junto ao combate.</div></div>
+      <div class="sub-row"><div class="sub-name">Curandeiro</div><div class="sub-desc">Medicina de guerra — rápida, eficaz, sem rodeios.</div></div>
+      <div class="sub-row"><div class="sub-name">Sentinela Real</div><div class="sub-desc">Proteção de alvos específicos em espaços fechados.</div></div>
+    </div>
+  </div>
+
+  <div class="class-block">
+    <div class="class-hd"><div class="class-icon">🪄</div><div><div class="class-name">Mago</div><div class="class-tagline">Filhos das Torres</div></div></div>
+    <div class="class-body">
+      <div class="class-lore">O estudo da mana é antigo, mas a figura do mago nasceu com a fundação das Torres — escolas independentes que não respondem a nenhum dos 12 reinos. Entrar em uma Torre é abrir mão de lealdades políticas. Fora delas, são vistos com desconfiança. Dentro, com reverência.</div>
+      <div class="bl">Arquétipos recomendados</div>
+      <div class="arch-combos"><span class="arch-pill hl">Invocador</span><span class="arch-pill hl">Tecelão</span><span class="arch-pill hl">Maestro</span><span class="arch-pill">Âncora</span></div>
+      <div class="divider"></div>
+      <div class="bl">Subclasses</div>
+      <div class="sub-row"><div class="sub-name">Materializador</div><div class="sub-desc">Conjura objetos e estruturas físicas a partir da mana.</div></div>
+      <div class="sub-row"><div class="sub-name">Mestre de Golens</div><div class="sub-desc">Cria e controla construtos animados por mana.</div></div>
+      <div class="sub-row"><div class="sub-name">Vinculado <span class="tag-shared">compartilhado</span></div><div class="sub-desc">Serve outro personagem, potencializando o portador.</div></div>
+      <div class="sub-row"><div class="sub-name">Memória Viva</div><div class="sub-desc">Acessa conhecimento e poder de magos anteriores.</div></div>
+      <div class="sub-row"><div class="sub-name">Elo <span class="scar-badge">✦ Scar</span></div><div class="sub-desc">Fusão entre Phewinnd e Conjuro. Caminha pelos dois sistemas.</div></div>
+    </div>
+  </div>
+
+  <div class="class-block">
+    <div class="class-hd"><div class="class-icon">💰</div><div><div class="class-name">Mercenário</div><div class="class-tagline">A lealdade dura enquanto o contrato durar</div></div></div>
+    <div class="class-body">
+      <div class="class-lore">Onde há guerra, há mercenários. Onde há paz, também. São contratados para o que cavaleiros não fazem e aventureiros não querem — trabalhos sujos, missões sem glória. Aprendem nas ruas, nas batalhas e nos erros que não os mataram.</div>
+      <div class="bl">Arquétipos recomendados</div>
+      <div class="arch-combos"><span class="arch-pill hl">Duelista</span><span class="arch-pill hl">Caçador</span><span class="arch-pill hl">Atirador</span><span class="arch-pill">Guardião</span></div>
+      <div class="divider"></div>
+      <div class="bl">Subclasses</div>
+      <div class="sub-row"><div class="sub-name">Rastreador</div><div class="sub-desc">Especializado em encontrar e eliminar alvos específicos.</div></div>
+      <div class="sub-row"><div class="sub-name">Pirata</div><div class="sub-desc">Combate em ambientes adversos, mobilidade e oportunismo.</div></div>
+      <div class="sub-row"><div class="sub-name">Contratado</div><div class="sub-desc">Domina uma função muito específica e cobra caro por isso.</div></div>
+      <div class="sub-row"><div class="sub-name">Ladino</div><div class="sub-desc">Furtividade, trapaça e combate sujo.</div></div>
+      <div class="sub-row"><div class="sub-name">Mercado</div><div class="sub-desc">Opera no submundo — informação, tráfico e conexões.</div></div>
+    </div>
+  </div>
+
+  <div class="class-block">
+    <div class="class-hd"><div class="class-icon">🔨</div><div><div class="class-name">Mestre de Armas</div><div class="class-tagline">A forja e a batalha são a mesma coisa</div></div></div>
+    <div class="class-body">
+      <div class="class-lore">Dizem que o primeiro Mestre de Armas foi um ferreiro que cansou de ver suas criações mal empunhadas. Não são soldados nem artesãos — são os dois ao mesmo tempo. Alguns servem a reinos, outros viajam ensinando técnicas que poucos conseguem aprender.</div>
+      <div class="bl">Arquétipos recomendados</div>
+      <div class="arch-combos"><span class="arch-pill hl">Guardião</span><span class="arch-pill hl">Duelista</span><span class="arch-pill hl">Atirador</span><span class="arch-pill">Invocador</span></div>
+      <div class="divider"></div>
+      <div class="bl">Subclasses</div>
+      <div class="sub-row"><div class="sub-name">Ferreiro</div><div class="sub-desc">Cria e aprimora armas com conhecimento profundo de materiais.</div></div>
+      <div class="sub-row"><div class="sub-name">Mecânico</div><div class="sub-desc">Engenhocas, armadilhas e equipamentos não-mágicos.</div></div>
+      <div class="sub-row"><div class="sub-name">Gravador</div><div class="sub-desc">Inscreve runas em armas e armaduras — o objeto luta junto.</div></div>
+      <div class="sub-row"><div class="sub-name">Forjador de Estilo</div><div class="sub-desc">Desenvolve técnicas únicas e cria sua própria escola.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CAP V: ARQUÉTIPOS -->
+<div id="ch5" class="chapter">
+  <div class="chapter-seal">🎯</div>
+  <div class="ch-label">Capítulo IV — Personagem</div>
+  <div class="ch-title">Arquétipos</div>
+  <p class="ch-sub">Os arquétipos são universais — qualquer personagem de qualquer classe pode escolher um. Definem o estilo de combate, o papel na party e carregam um sabor narrativo sutil.</p>
+
+  <div class="sec-title">Tabela de Referência</div>
+  <div class="table-wrap"><table><thead><tr><th>Arquétipo</th><th>Categoria</th><th>Papel</th><th>Armas / Foco</th><th>Função na Party</th></tr></thead><tbody>
+    <tr><td><strong>Guardião</strong></td><td>Corpo a corpo</td><td><span class="role-badge r-tank">Tanque</span></td><td>Escudo, lança defensiva, alabarda</td><td>Controla espaço, protege aliados</td></tr>
+    <tr><td><strong>Duelista</strong></td><td>Corpo a corpo</td><td><span class="role-badge r-dps">Dano</span></td><td>Espada longa, sabre, adagas</td><td>Pressão ofensiva, elimina alvos</td></tr>
+    <tr><td><strong>Atirador</strong></td><td>Distância</td><td><span class="role-badge r-dps">Dano</span></td><td>Arco longo, besta, rifle arcano</td><td>Alto dano, elimina à distância</td></tr>
+    <tr><td><strong>Caçador</strong></td><td>Distância</td><td><span class="role-badge r-util">Mobilidade</span></td><td>Arco curto, arremesso</td><td>Pressão constante, reposiciona</td></tr>
+    <tr><td><strong>Invocador</strong></td><td>Magia</td><td><span class="role-badge r-dps">Dano</span></td><td>Cajado, orbe, grimório</td><td>Efeitos devastadores em área</td></tr>
+    <tr><td><strong>Tecelão</strong></td><td>Magia</td><td><span class="role-badge r-ctrl">Controle</span></td><td>Varinha, anel arcano</td><td>Domina o campo, conjuros precisos</td></tr>
+    <tr><td><strong>Âncora</strong></td><td>Suporte</td><td><span class="role-badge r-supp">Suporte</span></td><td>Cajado de cura, símbolo sagrado</td><td>Cura, proteção, remove condições</td></tr>
+    <tr><td><strong>Maestro</strong></td><td>Suporte</td><td><span class="role-badge r-supp">Suporte</span></td><td>Instrumento arcano, estandarte</td><td>Amplifica aliados, antecipa problemas</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Detalhes</div>
+  <div class="cat-label">Corpo a Corpo</div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#F5D8D8">🛡️</div><div><div class="card-name">Guardião</div><div class="card-cat">Resistência · presença física</div></div></div><div class="card-desc">Controla espaço, fecha passagens e absorve impacto. Não sai do lugar.</div><div class="card-note"><strong>Narrativo:</strong> existe para proteger — por dever, lealdade ou teimosia.</div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#F5D8D8">⚔️</div><div><div class="card-name">Duelista</div><div class="card-cat">Velocidade · pressão ofensiva</div></div></div><div class="card-desc">Fluido, agressivo, perigoso em um contra um. Ataca e recua no mesmo movimento.</div><div class="card-note"><strong>Narrativo:</strong> movido por instinto ou ambição — não espera, toma.</div></div>
+  </div>
+  <div class="cat-label">Distância</div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#D8E8F5">🎯</div><div><div class="card-name">Atirador</div><div class="card-cat">Precisão · alcance</div></div></div><div class="card-desc">Paciência, posicionamento e um disparo certeiro. Alto dano, cadência baixa.</div><div class="card-note"><strong>Narrativo:</strong> sabe esperar — e nunca desperdiça uma chance.</div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#D8E8F5">🏃</div><div><div class="card-name">Caçador</div><div class="card-cat">Mobilidade · pressão</div></div></div><div class="card-desc">Nunca parado. Atira enquanto se reposiciona — difícil de prender.</div><div class="card-note"><strong>Narrativo:</strong> nunca para quieto — por natureza ou necessidade.</div></div>
+  </div>
+  <div class="cat-label">Magia</div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#E8D8F5">✨</div><div><div class="card-name">Invocador</div><div class="card-cat">Força bruta · escala</div></div></div><div class="card-desc">Canaliza mana em efeitos grandes e diretos. Explosivo, caro, devastador.</div><div class="card-note"><strong>Narrativo:</strong> confia na força — da mana ou de si mesmo.</div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#E8D8F5">🕸️</div><div><div class="card-name">Tecelão</div><div class="card-cat">Precisão · domínio</div></div></div><div class="card-desc">Usa mana em efeitos cirúrgicos e duradouros. Menos dano, mais controle.</div><div class="card-note"><strong>Narrativo:</strong> prefere entender antes de agir.</div></div>
+  </div>
+  <div class="cat-label">Suporte</div>
+  <div class="grid2">
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#D8F0E8">💚</div><div><div class="card-name">Âncora</div><div class="card-cat">Estabilidade · recuperação</div></div></div><div class="card-desc">Mantém o grupo de pé. Age em resposta — cura, protege e remove condições.</div><div class="card-note"><strong>Narrativo:</strong> enxerga o coletivo antes do individual.</div></div>
+    <div class="card"><div class="card-hd"><div class="card-icon" style="background:#D8F0E8">📡</div><div><div class="card-name">Maestro</div><div class="card-cat">Amplificação · antecipação</div></div></div><div class="card-desc">Potencializa aliados antes do problema acontecer. Age antecipando.</div><div class="card-note"><strong>Narrativo:</strong> vence fazendo os outros vencerem.</div></div>
+  </div>
+</div>
+
+<!-- CAP VI: RAÇAS -->
+<div id="ch6" class="chapter">
+  <div class="chapter-seal">🌍</div>
+  <div class="ch-label">Capítulo V — Raças</div>
+  <div class="ch-title">As Dez Raças de Calon</div>
+  <p class="ch-sub">Dez raças habitam os 12 reinos do continente de Calon. A relação com a mana varia — algumas têm afinidades naturais, outras não. A maioria, quando usa magia, recorre ao Phewinnd por instinto.</p>
+
+  <div class="sec-title">Tabela de Referência</div>
+  <div class="table-wrap"><table><thead><tr><th>Raça</th><th>Afinidade mágica</th><th>Traço especial</th></tr></thead><tbody>
+    <tr><td><strong>Humanos</strong></td><td>Nenhuma fixa — aprendem qualquer sistema</td><td>Adaptabilidade</td></tr>
+    <tr><td><strong>Elfo</strong></td><td>Phewinnd natural</td><td>Longevidade, sentidos aguçados</td></tr>
+    <tr><td><strong>Anão</strong></td><td>Phewinnd — Cinza</td><td>Alta resistência à rejeição</td></tr>
+    <tr><td><strong>Orc</strong></td><td>Phewinnd — Maré ou Cinza</td><td>Força bruta, resistência física</td></tr>
+    <tr><td><strong>Duende</strong></td><td>Phewinnd — Bruma ou Raiz</td><td>Furtividade natural, mana silenciosa</td></tr>
+    <tr><td><strong>Ninfa</strong></td><td>Phewinnd — Maré ou Raiz</td><td>Fusão com ambientes aquáticos ou naturais</td></tr>
+    <tr><td><strong>Fenyx</strong></td><td>Phewinnd — Cinza</td><td>Ressurreição na forma de pássaro</td></tr>
+    <tr><td><strong>Metamorfo</strong></td><td>Encantamento instintivo</td><td>Assume formas com custo de mana</td></tr>
+    <tr><td><strong>Inumano</strong></td><td>Variável — qualquer humanoide</td><td>Depende da origem</td></tr>
+    <tr><td><strong>Nochari</strong></td><td>Phewinnd — Véu + Bruma (dupla)</td><td>Visão noturna, sentido de temperatura</td></tr>
+    <tr><td><strong>Ferrathi</strong></td><td>Phewinnd — Pulso</td><td>Mana rítmica, nômades</td></tr>
+  </tbody></table></div>
+
+  <div class="sec-title">Detalhes das Raças</div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">👤</div><div><div class="race-name">Humanos</div><div class="race-base">Sem afinidade fixa</div></div></div><div class="race-body"><div class="race-desc">Sem afinidade mágica natural, mas sem restrição também. Aprendem qualquer sistema de magia com igual dificuldade — e por isso são os mais presentes nas Torres e na Academia Real. A adaptabilidade é o maior dom humano.</div><div class="race-tags"><span class="tag tag-low">Qualquer sistema</span><span class="tag tag-low">Qualquer fenômeno</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🌿</div><div><div class="race-name">Elfo</div><div class="race-base">Phewinnd natural · longevidade</div></div></div><div class="race-body"><div class="race-desc">Vivem séculos e se fundem progressivamente à mana ao redor. Quanto mais velhos, mais distantes do mundo físico e mais conectados ao Phewinnd. Os mais velhos mal distinguem onde termina sua mana e começa o ambiente.</div><div class="race-tags"><span class="tag tag-low">Phewinnd</span><span class="tag tag-low">Longevidade</span><span class="tag tag-low">Risco baixo de rejeição</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">⛰️</div><div><div class="race-name">Anão</div><div class="race-base">Phewinnd — Cinza · resistência</div></div></div><div class="race-body"><div class="race-desc">Mana naturalmente densa, quase mineral. Resistem à rejeição de ambientes melhor que qualquer raça — os melhores candidatos a aprender fenômenos fora do natural. Afinidade com Cinza e fortes no Conjuro pela precisão natural.</div><div class="race-tags"><span class="tag tag-low">Phewinnd</span><span class="tag tag-low">Cinza</span><span class="tag tag-low">Alta resistência à rejeição</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">💪</div><div><div class="race-name">Orc</div><div class="race-base">Phewinnd — Maré ou Cinza</div></div></div><div class="race-body"><div class="race-desc">Civilização antiga com cultura guerreira. Sua mana é intensa e adaptável — podem ter afinidade com Maré (costeiros) ou Cinza (montanheses) dependendo da origem. Fisicamente imponentes, são os mercenários e guerreiros mais temidos de Calon.</div><div class="race-tags"><span class="tag tag-low">Phewinnd</span><span class="tag tag-low">Maré ou Cinza</span><span class="tag tag-mid">Força bruta</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🍃</div><div><div class="race-name">Duende</div><div class="race-base">Phewinnd — Bruma ou Raiz</div></div></div><div class="race-body"><div class="race-desc">Pequenos e quase invisíveis por natureza — sua mana é silenciosa, difícil de detectar. Habitam florestas densas ou cavernas, com afinidade natural por Bruma ou Raiz. Mestres da furtividade e do engano.</div><div class="race-tags"><span class="tag tag-low">Phewinnd</span><span class="tag tag-low">Bruma · Raiz</span><span class="tag tag-mid">Mana indetectável</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🌊</div><div><div class="race-name">Ninfa</div><div class="race-base">Phewinnd — Maré ou Raiz</div></div></div><div class="race-body"><div class="race-desc">Ligadas aos ambientes naturais mais vivos — rios, florestas, cachoeiras. Sua mana flui em harmonia com o ambiente ao redor, tornando a fusão com o Phewinnd quase instintiva. Raramente deixam seus territórios por escolha.</div><div class="race-tags"><span class="tag tag-low">Phewinnd</span><span class="tag tag-low">Maré · Raiz</span><span class="tag tag-low">Fusão natural</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🔥</div><div><div class="race-name">Fenyx</div><div class="race-base">Phewinnd — Cinza · ressurreição</div></div></div><div class="race-body"><div class="race-desc">Portadores de uma chama antiga que nunca se apaga completamente. Quando morrem, se transformam em pássaro de fogo e podem renascer — mas o processo consome mana e memória. Cada morte custa algo. Afinidade profunda com Cinza.</div><div class="race-tags"><span class="tag tag-low">Phewinnd · Cinza</span><span class="tag tag-vhigh">Ressurreição</span><span class="tag tag-high">Custo de memória</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🔄</div><div><div class="race-name">Metamorfo</div><div class="race-base">Encantamento instintivo · transformação</div></div></div><div class="race-body"><div class="race-desc">A única raça com acesso instintivo ao Encantamento — mas voltado para si mesmos. Podem assumir formas diferentes com custo de mana, alterando suas próprias propriedades físicas. Sem forma fixa, sua identidade é fluida. Vistos com fascínio e desconfiança.</div><div class="race-tags"><span class="tag tag-low">Encantamento</span><span class="tag tag-mid">Custo de mana por forma</span><span class="tag tag-high">Identidade instável</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">❓</div><div><div class="race-name">Inumano</div><div class="race-base">Variável · qualquer humanoide</div></div></div><div class="race-body"><div class="race-desc">Não é uma raça — é uma categoria. Qualquer ser com formato humanoide que não se encaixe nas outras raças. Pode ser um híbrido, uma criatura rara ou algo completamente novo. Afinidade mágica e traços dependem inteiramente da origem específica.</div><div class="race-tags"><span class="tag tag-low">Variável</span><span class="tag tag-mid">Definido pelo Mestre</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🌙</div><div><div class="race-name">Nochari</div><div class="race-base">Phewinnd — Véu + Bruma · afinidade dupla</div></div></div><div class="race-body"><div class="race-desc">Nascidos nas tundras de névoa permanente, na fronteira entre Véu e Bruma. Enxergam no escuro, sentem variações de temperatura como linguagem. A única raça com afinidade natural dupla no Phewinnd — e o custo disso é uma existência entre dois mundos.</div><div class="race-tags"><span class="tag tag-low">Phewinnd</span><span class="tag tag-low">Véu + Bruma</span><span class="tag tag-mid">Afinidade dupla</span></div></div></div>
+
+  <div class="race-block"><div class="race-hd"><div class="race-icon">🌾</div><div><div class="race-name">Ferrathi</div><div class="race-base">Phewinnd — Pulso · nômades</div></div></div><div class="race-body"><div class="race-desc">Sem terra fixa — sempre em movimento pelas planícies e savanas. Mana sincronizada com ritmos externos: batidas de coração, passos de cavalos, vento constante. Dizem que um Ferrathi parado por tempo demais começa a perder sua mana.</div><div class="race-tags"><span class="tag tag-low">Phewinnd · Pulso</span><span class="tag tag-mid">Mana rítmica</span></div></div></div>
+</div>
+
+<!-- CAP VII: GUILDAS -->
+<div id="ch7" class="chapter">
+  <div class="chapter-seal">⚜️</div>
+  <div class="ch-label">Capítulo VI — Mundo</div>
+  <div class="ch-title">Guildas dos 12 Reinos</div>
+  <p class="ch-sub">Sete organizações estruturam o poder social, militar e mágico do continente de Calon. Cada personagem se filia a uma — ou a nenhuma — e isso define sua posição no mundo.</p>
+
+  <div class="rule-gold rule-block">
+    <div class="rule-label">Filiação</div>
+    <div class="rule-text">A classe do personagem geralmente determina qual guilda ele pode entrar. Cavaleiros vão para o Exército ou Academia Real. Magos para as Torres ou o Conselho. Aventureiros e Mercenários têm guildas próprias. Mestres de Armas têm seu Conselho. Cruzar essas fronteiras é raro — e sempre tem um preço.</div>
+  </div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">⚔️</div><div><div class="guild-name">Exército</div><div class="guild-type">Militar · presente em todos os reinos</div></div></div><div class="guild-body">A força militar organizada dos 12 reinos. Cada reino tem seu exército próprio, mas todos seguem protocolos comuns estabelecidos pelo Tratado de Calon. Cavaleiros, mercenários e aventureiros podem servir — mas a hierarquia é rígida e a disciplina, absoluta. O Exército não questiona ordens. Executa.</div></div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">📜</div><div><div class="guild-name">Magistério</div><div class="guild-type">Político e jurídico · neutro entre reinos</div></div></div><div class="guild-body">A burocracia que mantém os 12 reinos funcionando. Responsável por leis, tratados, contratos e registros. O Magistério não tem exército, mas tem algo mais poderoso: informação e legitimidade. Nenhum reino age de forma significativa sem o selo do Magistério. Quem controla os documentos, controla a história.</div></div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">🏛️</div><div><div class="guild-name">Academia Real</div><div class="guild-type">Formação de Cavaleiros · reino principal de Calon</div></div></div><div class="guild-body">Fundada no reino principal de Calon, é a instituição que forma os cavaleiros que servem nos 12 reinos. O treinamento dura anos e termina com uma escolha: servir a um exército ou juntar-se a uma guilda de aventureiros. Nobre por tradição — cavaleiros formados pela Academia não se filiam a guildas de mercenários.</div></div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">🔮</div><div><div class="guild-name">Conselho de Magos e Alquimistas</div><div class="guild-type">Mágico · independente dos reinos</div></div></div><div class="guild-body">A organização que reúne as Torres espalhadas pelo continente. Não responde a nenhum reino — sua lealdade é ao conhecimento. O Conselho regula o estudo da mana, arbitra disputas entre magos e mantém arquivos de conjuros que nenhum reino ousaria destruir. Entrar no Conselho é abrir mão de lealdades políticas — e ganhar algo mais duradouro.</div></div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">🔨</div><div><div class="guild-name">Conselho dos Mestres de Armas</div><div class="guild-type">Artesanal e técnico · espalhado pelos reinos</div></div></div><div class="guild-body">A rede que conecta ferreiros, mecânicos, gravadores e forjadores de estilo pelo continente. Não é um exército nem uma escola formal — é uma tradição oral e prática de compartilhamento de técnicas. Entrar no Conselho significa ser reconhecido pelos pares. E ser reconhecido pelos pares significa que sua arma tem valor em qualquer mercado dos 12 reinos.</div></div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">🎒</div><div><div class="guild-name">Guilda de Aventureiros</div><div class="guild-type">Aberta · presente em quase todos os reinos</div></div></div><div class="guild-body">A única organização que aceita qualquer um que prove seu valor. Sem origem, sem classe, sem lealdade exigida — só competência. As guildas de aventureiros funcionam como mercado de missões: reinos, nobres e cidadãos postam contratos, aventureiros os completam. É onde a maioria dos deserdados, desertores e idealistas encontra algo parecido com um lar.</div></div>
+
+  <div class="guild-block"><div class="guild-hd"><div class="guild-icon">💰</div><div><div class="guild-name">Guilda de Mercenários</div><div class="guild-type">Contratual · sem lealdade fixa</div></div></div><div class="guild-body">Onde há guerra, a Guilda de Mercenários está presente. Diferente dos aventureiros, mercenários fazem o que outros não fazem — trabalhos sujos, missões sem glória, problemas que precisam sumir. A lealdade dentro da guilda dura enquanto o contrato durar. A reputação, no entanto, é permanente — e no mundo dos mercenários, reputação é moeda.</div></div>
+</div>
+
+</div>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
